@@ -1,0 +1,124 @@
+/* Base */
+:root{
+  --brand:#0b2c4d;
+  --brand-acc:#007bff;
+  --bg:#f4f6f9;
+  --text:#0f172a;
+  --muted:#64748b;
+  --error:#b91c1c;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  text-align:center;
+}
+
+/* Header */
+header{
+  background:var(--brand);
+  color:#fff;
+  padding:20px;
+}
+header h1{margin:0 0 8px 0;font-size:24px;letter-spacing:.5px}
+nav a{
+  color:#fff;
+  margin:0 12px;
+  text-decoration:none;
+  font-weight:600;
+}
+nav a:hover{opacity:.9;text-decoration:underline}
+
+/* Hero */
+.hero{
+  padding:80px 20px 50px;
+}
+.hero h2{font-size:28px;margin:0 0 10px}
+.hero p{color:var(--muted);margin:0 0 22px}
+.btn{
+  display:inline-block;
+  background:var(--brand-acc);
+  color:#fff;
+  padding:12px 24px;
+  border-radius:8px;
+  text-decoration:none;
+  font-weight:700;
+}
+.btn:hover{filter:brightness(0.95)}
+
+/* Features */
+.features{
+  display:grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;
+  padding:20px;
+  max-width:900px;
+  margin:0 auto 60px;
+}
+.feature{
+  background:#fff;
+  border:1px solid #e5e7eb;
+  border-radius:10px;
+  padding:18px;
+  box-shadow:0 2px 6px rgba(0,0,0,.05);
+}
+.feature h3{margin:0 0 8px}
+.feature p{margin:0;color:var(--muted)}
+
+/* Track */
+main.track{
+  padding:30px 16px 60px;
+  max-width:900px;
+  margin:0 auto;
+}
+.track-box{
+  background:#fff;
+  padding:18px;
+  border:1px solid #e5e7eb;
+  border-radius:10px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  margin-bottom:20px;
+}
+input#code{
+  padding:12px 14px;
+  border:1px solid #cbd5e1;
+  border-radius:8px;
+  min-width:260px;
+}
+button#trackBtn{
+  padding:12px 18px;
+  background:var(--brand-acc);
+  color:#fff;
+  border:none;
+  border-radius:8px;
+  font-weight:700;
+  cursor:pointer;
+}
+#hint{width:100%;margin:0;color:var(--muted);font-size:12px}
+
+.result{min-height:40px}
+.result.error{color:var(--error);font-weight:600}
+.card{
+  background:#fff;
+  border:1px solid #e5e7eb;
+  border-radius:10px;
+  padding:18px;
+  text-align:left;
+  max-width:680px;
+  margin:0 auto;
+  box-shadow:0 2px 6px rgba(0,0,0,.05);
+}
+.card h3{margin:0 0 10px}
+.card p{margin:6px 0}
+.proof{display:block;margin-top:12px;max-width:100%;height:auto;border-radius:8px;border:1px solid #e5e7eb}
+
+/* Footer */
+footer{
+  padding:24px;
+  color:#334155;
+}

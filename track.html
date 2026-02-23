@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Track Package - FASTEST INTERNATIONAL LOGISTICS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Track Your Package</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="track.html">Track Package</a>
+    </nav>
+  </header>
+
+  <main class="track">
+    <div class="track-box">
+      <input type="text" id="code" placeholder="Enter Tracking Code (e.g. FIL-98324)" />
+      <button id="trackBtn">Track</button>
+      <p id="hint">Tip: Codes are case-sensitive.</p>
+    </div>
+
+    <div id="result" class="result"></div>
+  </main>
+
+  <footer>
+    <p>© 2026 FASTESTINTERNATIONALLOGISTICS</p>
+  </footer>
+
+  <script>
+    async function track() {
+      const input = document.getElementById('code');
+      const code = input.value.trim();
+      const result = document.getElementById('result');
+      result.classList.remove('error');
+
+      if (!code) {
+        result.classList.add('error');
+        result.innerHTML = 'Please enter a tracking code.';
+        return;
+      }
+
+      try {
+        const res = await fetch('data.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error('Unable to load tracking database.');
+        const data = await res.json();
+
+        const found = data.find(item => item.tracking === code);
+        if (found) {
+          const proof = found.proof ? `<img src="${found.proof}" alt="Delivery proof" class="proof" />` : '';
+          result.innerHTML = `
+            <div class="card">
+              <h3>${found.tracking}</h3>
+              <p><b>Name:</b> ${found.name || 'N/A'}</p>
+              <p><b>Status:</b> ${found.status || 'N/A'}</p>
+              <p><b>Location:</b> ${found.location || 'N/A'}</p>
+              <p><b>Note:</b> ${found.note || '—'}</p>
+              ${proof}
+            </div>
+          `;
+        } else {
+          result.classList.add('error');
+          result.innerHTML = '❌ Tracking code not found.';
+        }
+      } catch (e) {
+        result.classList.add('error');
+        result.innerHTML = '⚠️ ' + (e.message || 'Unexpected error.');
+      }
+    }
+
+    document.getElementById('trackBtn').addEventListener('click', track);
+    document.getElementById('code').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') track();
+    });
+  </script>
+
+  <!-- Smartsupp Live Chat script -->
+  <script type="text/javascript">
+  var _smartsupp = _smartsupp || {};
+  _smartsupp.key = '03c1149620345ebba6d62cbb56025a40603b373a';
+  window.smartsupp || (function(d) {
+    var s, c, o = smartsupp = function(){ o._.push(arguments) }; o._ = [];
+    s = d.getElementsByTagName('script')[0]; c = d.createElement('script');
+    c.type = 'text/javascript'; c.charset = 'utf-8'; c.async = true;
+    c.src = 'https://www.smartsuppchat.com/loader.js?'; s.parentNode.insertBefore(c, s);
+  })(document);
+  </script>
+  <noscript>Powered by <a href="https://www.smartsupp.com" target="_blank">Smartsupp</a></noscript>
+</body>
+</html>
