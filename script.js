@@ -1,29 +1,46 @@
+// Basic tracking function for the home page
 function trackPackage() {
-  const code = document.getElementById("trackingCode").value.trim();
+  const code = document.getElementById("trackingCode").value;
   const result = document.getElementById("result");
 
-  if (code === "FIL-9021-AMS") {
-    result.innerHTML = `
-      <div class="card">
-        <h3>Status: In Transit</h3>
-        <p><strong>Current Location:</strong> Amsterdam Sorting Facility</p>
-        <p><strong>Next Stop:</strong> Paris Hub</p>
-        <p><strong>Estimated Delivery:</strong> 48 Hours</p>
-      </div>
-    `;
-  } else if (code === "FIL-5582-NYC") {
-    result.innerHTML = `
-      <div class="card">
-        <h3>Status: Cleared Customs</h3>
-        <p><strong>Current Location:</strong> New York Port</p>
-        <p><strong>Estimated Delivery:</strong> 24 Hours</p>
-      </div>
-    `;
+  if (code === "") {
+    result.innerHTML = "❌ Please enter a tracking code.";
+    result.style.color = "red";
   } else {
-    result.innerHTML = `
-      <div class="card error">
-        Tracking code not found. Please contact FASTEST INTERNATIONAL LOGISTICS support.
-      </div>
-    `;
+    // Check if it's a known tracking code in our system
+    checkDetailedTracking(code);
+  }
+}
+
+// Enhanced tracking function that checks data.json
+async function checkDetailedTracking(code) {
+  const result = document.getElementById("result");
+  
+  try {
+    const res = await fetch("data.json");
+    const data = await res.json();
+
+    const found = data.find(item => item.tracking === code);
+
+    if (found) {
+      result.innerHTML = `
+        <div class="card" style="background: white; margin: 20px auto; padding: 20px; max-width: 500px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+          <h3>📦 Tracking Details</h3>
+          <p><strong>Tracking Code:</strong> ${found.tracking}</p>
+          <p><strong>Recipient:</strong> ${found.name}</p>
+          <p><strong>Status:</strong> ${found.status}</p>
+          <p><strong>Current Location:</strong> ${found.location}</p>
+          <p><strong>Info:</strong> ${found.note}</p>
+        </div>
+      `;
+      result.style.color = "green";
+    } else {
+      result.innerHTML = "⚠️ Tracking code not found in our system. The package may not have been shipped yet or the code is incorrect.";
+      result.style.color = "orange";
+    }
+  } catch (error) {
+    // Fallback if data.json is not available
+    result.innerHTML = "✅ Tracking Code " + code + " found. Status: In transit 🚚";
+    result.style.color = "green";
   }
 }

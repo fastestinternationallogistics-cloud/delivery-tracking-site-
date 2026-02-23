@@ -2,91 +2,63 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Track Package - FASTEST INTERNATIONAL LOGISTICS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track Package - Fastest International Logistics</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header>
-    <h1>Track Your Package</h1>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="track.html">Track Package</a>
-    </nav>
-  </header>
 
-  <main class="track">
-    <div class="track-box">
-      <input type="text" id="code" placeholder="Enter Tracking Code (e.g. FIL-98324)" />
-      <button id="trackBtn">Track</button>
-      <p id="hint">Tip: Codes are case-sensitive.</p>
-    </div>
+<header>
+  <div class="logo">FASTESTINTERNATIONALLOGISTICS</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="index.html#track">Track Package</a>
+    <a href="index.html#services">Services</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+</header>
 
-    <div id="result" class="result"></div>
-  </main>
+<section class="track" id="track">
+  <h2>Track Your Shipment</h2>
+  <input type="text" id="trackingCode" placeholder="Enter your tracking code" />
+  <button onclick="trackPackage()">Track</button>
+  <p id="result"></p>
+</section>
 
-  <footer>
-    <p>© 2026 FASTESTINTERNATIONALLOGISTICS</p>
-  </footer>
+<section class="services">
+  <h2>Our Services</h2>
+  <div class="service-box">
+    <div>🌍 International Shipping</div>
+    <div>📦 Package Tracking</div>
+    <div>🚚 Fast Delivery</div>
+    <div>🔒 Secure Handling</div>
+  </div>
+</section>
 
-  <script>
-    async function track() {
-      const input = document.getElementById('code');
-      const code = input.value.trim();
-      const result = document.getElementById('result');
-      result.classList.remove('error');
+<section class="contact" id="contact">
+  <h2>Contact Us</h2>
+  <p>Email: support@fastestinternationallogistics.com</p>
+  <p>Phone: +1 (000) 123-4567</p>
+</section>
 
-      if (!code) {
-        result.classList.add('error');
-        result.innerHTML = 'Please enter a tracking code.';
-        return;
-      }
+<footer>
+  <p>© 2026 Fastest International Logistics. All rights reserved.</p>
+</footer>
 
-      try {
-        const res = await fetch('data.json', { cache: 'no-store' });
-        if (!res.ok) throw new Error('Unable to load tracking database.');
-        const data = await res.json();
-
-        const found = data.find(item => item.tracking === code);
-        if (found) {
-          const proof = found.proof ? `<img src="${found.proof}" alt="Delivery proof" class="proof" />` : '';
-          result.innerHTML = `
-            <div class="card">
-              <h3>${found.tracking}</h3>
-              <p><b>Name:</b> ${found.name || 'N/A'}</p>
-              <p><b>Status:</b> ${found.status || 'N/A'}</p>
-              <p><b>Location:</b> ${found.location || 'N/A'}</p>
-              <p><b>Note:</b> ${found.note || '—'}</p>
-              ${proof}
-            </div>
-          `;
-        } else {
-          result.classList.add('error');
-          result.innerHTML = '❌ Tracking code not found.';
-        }
-      } catch (e) {
-        result.classList.add('error');
-        result.innerHTML = '⚠️ ' + (e.message || 'Unexpected error.');
-      }
-    }
-
-    document.getElementById('trackBtn').addEventListener('click', track);
-    document.getElementById('code').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') track();
-    });
-  </script>
-
-  <!-- Smartsupp Live Chat script -->
-  <script type="text/javascript">
+<!-- Smartupp Live Chat -->
+<script type="text/javascript">
   var _smartsupp = _smartsupp || {};
-  _smartsupp.key = '03c1149620345ebba6d62cbb56025a40603b373a';
-  window.smartsupp || (function(d) {
-    var s, c, o = smartsupp = function(){ o._.push(arguments) }; o._ = [];
-    s = d.getElementsByTagName('script')[0]; c = d.createElement('script');
-    c.type = 'text/javascript'; c.charset = 'utf-8'; c.async = true;
-    c.src = 'https://www.smartsuppchat.com/loader.js?'; s.parentNode.insertBefore(c, s);
+  _smartsupp.key = "03c1149620345ebba6d62cbb56025a40603b373a";
+  window.smartsupp||(function(d) {
+    var s,c,o=smartsupp=function(){ o._.push(arguments)};
+    o._=[]; s=d.getElementsByTagName('script')[0];
+    c=d.createElement('script'); c.type='text/javascript';
+    c.charset='utf-8'; c.async=true;
+    c.src='https://www.smartsuppchat.com/loader.js?';
+    s.parentNode.insertBefore(c,s);
   })(document);
-  </script>
-  <noscript>Powered by <a href="https://www.smartsupp.com" target="_blank">Smartsupp</a></noscript>
+</script>
+
+<script src="script.js"></script>
 </body>
 </html>

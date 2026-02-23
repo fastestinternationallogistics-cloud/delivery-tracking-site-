@@ -1,58 +1,70 @@
-<!DOCTYPE html>
+                                                                                                                                                                                                                        ````````````````````````````````````````````````````````````````````````````````````````````                                  ` ``````````````````````````````````````````     ````````````````````````````````````` ``` ` +---<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>FASTEST INTERNATIONAL LOGISTICS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fastest International Logistics</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header>
-    <h1>FASTEST INTERNATIONAL LOGISTICS</h1>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="track.html">Track Package</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
 
-  <section class="hero">
-    <h2>Fast. Secure. Reliable Delivery Worldwide.</h2>
-    <p>Track your shipment in real time with your tracking code.</p>
-    <a class="btn" href="track.html">Track Your Package</a>
-  </section>
+<header>
+  <div class="logo">FASTESTINTERNATIONALLOGISTICS</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#track">Track Package</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
 
-  <section class="features">
-    <div class="feature">
-      <h3>Global Coverage</h3>
-      <p>End-to-end logistics solutions across continents.</p>
-    </div>
-    <div class="feature">
-      <h3>Live Tracking</h3>
-      <p>Stay informed with accurate, real-time updates.</p>
-    </div>
-    <div class="feature">
-      <h3>Secure Handling</h3>
-      <p>Every package handled with utmost care and compliance.</p>
-    </div>
-  </section>
+<section class="hero" id="home">
+  <h1>Fast, Secure & Worldwide Delivery</h1>
+  <p>We deliver your goods safely across the globe with real-time tracking.</p>
+  <a href="#track" class="btn">Track Your Package</a>
+</section>
 
-  <footer id="contact">
-    <p>Contact: support@fastestinternationallogistics.com</p>
-    <p>© 2026 FASTESTINTERNATIONALLOGISTICS</p>
-  </footer>
+<section class="track" id="track">
+  <h2>Track Your Shipment</h2>
+  <input type="text" id="trackingCode" placeholder="Enter your tracking code" />
+  <button onclick="trackPackage()">Track</button>
+  <p id="result"></p>
+</section>
 
-  <!-- Smartsupp Live Chat script -->
-  <script type="text/javascript">
+<section class="services" id="services">
+  <h2>Our Services</h2>
+  <div class="service-box">
+    <div>🌍 International Shipping</div>
+    <div>📦 Package Tracking</div>
+    <div>🚚 Fast Delivery</div>
+    <div>🔒 Secure Handling</div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Contact Us</h2>
+  <p>Email: support@fastestinternationallogistics.com</p>
+  <p>Phone: +1 (000) 123-4567</p>
+</section>
+
+<footer>
+  <p>© 2026 Fastest International Logistics. All rights reserved.</p>
+</footer>
+
+<!-- Smartupp Live Chat -->
+<script type="text/javascript">
   var _smartsupp = _smartsupp || {};
-  _smartsupp.key = '03c1149620345ebba6d62cbb56025a40603b373a';
-  window.smartsupp || (function(d) {
-    var s, c, o = smartsupp = function(){ o._.push(arguments) }; o._ = [];
-    s = d.getElementsByTagName('script')[0]; c = d.createElement('script');
-    c.type = 'text/javascript'; c.charset = 'utf-8'; c.async = true;
-    c.src = 'https://www.smartsuppchat.com/loader.js?'; s.parentNode.insertBefore(c, s);
+  _smartsupp.key = "03c1149620345ebba6d62cbb56025a40603b373a";
+  window.smartsupp||(function(d) {
+    var s,c,o=smartsupp=function(){ o._.push(arguments)};
+    o._=[]; s=d.getElementsByTagName('script')[0];
+    c=d.createElement('script'); c.type='text/javascript';
+    c.charset='utf-8'; c.async=true;
+    c.src='https://www.smartsuppchat.com/loader.js?';
+    s.parentNode.insertBefore(c,s);
   })(document);
-  </script>
-  <noscript>Powered by <a href="https://www.smartsupp.com" target="_blank">Smartsupp</a></noscript>
+</script>
+
+<script src="script.js"></script>
 </body>
 </html>
